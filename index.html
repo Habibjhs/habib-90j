@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1D9E75">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Habib 90J">
+  <meta name="description" content="Programme personnel 90 jours — Habib">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <title>Habib — Programme 90 Jours</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #1D9E75;
+      --accent-light: #E1F5EE;
+      --accent-dark: #085041;
+      --blue: #185FA5;
+      --blue-light: #E6F1FB;
+      --amber: #BA7517;
+      --amber-light: #FAEEDA;
+      --purple: #534AB7;
+      --purple-light: #EEEDFE;
+      --pink: #993556;
+      --pink-light: #FBEAF0;
+      --bg: #ffffff;
+      --bg2: #f7f7f5;
+      --bg3: #f0efeb;
+      --txt: #1a1a18;
+      --txt2: #5f5e5a;
+      --txt3: #888780;
+      --border: rgba(0,0,0,0.1);
+      --border2: rgba(0,0,0,0.18);
+      --r: 8px;
+      --rl: 12px;
+      --rxl: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a18;
+        --bg2: #242422;
+        --bg3: #2c2c2a;
+        --txt: #f0efeb;
+        --txt2: #b4b2a9;
+        --txt3: #888780;
+        --border: rgba(255,255,255,0.1);
+        --border2: rgba(255,255,255,0.18);
+        --accent-light: #04342C;
+        --accent-dark: #9FE1CB;
+        --blue-light: #042C53;
+        --amber-light: #412402;
+        --purple-light: #26215C;
+        --pink-light: #4B1528;
+      }
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg3);
+      color: var(--txt);
+      overflow: hidden;
+    }
+
+    .app {
+      max-width: 430px;
+      margin: 0 auto;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* SCREENS */
+    .screens {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 80px;
+    }
+
+    .screen { display: none; padding: 16px; }
+    .screen.active { display: block; }
+
+    /* NAV BAR */
+    .nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 0 12px;
+      background: var(--bg);
+      border-top: 0.5px solid var(--border);
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 16px;
+      border-radius: var(--r);
+      color: var(--txt3);
+      font-size: 10px;
+      font-family: inherit;
+      transition: color 0.15s;
+    }
+    .nav-btn i { font-size: 22px; }
+    .nav-btn.active { color: var(--accent); }
+
+    /* HEADER */
+    .header { margin: 16px 0 20px; }
+    .header h1 { font-size: 22px; font-weight: 600; color: var(--txt); }
+    .header p { font-size: 13px; color: var(--txt2); margin-top: 3px; }
+
+    /* CITATION */
+    .citation {
+      background: var(--accent-light);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--r) var(--r) 0;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+    }
+    .citation p { font-size: 13px; color: var(--accent-dark); line-height: 1.6; font-style: italic; }
+    .citation span { font-size: 11px; color: var(--accent); display: block; margin-top: 4px; }
+
+    /* STATS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--r);
+      padding: 12px 14px;
+    }
+    .stat-label { font-size: 11px; color: var(--txt2); margin-bottom: 4px; }
+    .stat-value { font-size: 24px; font-weight: 600; color: var(--txt); }
+    .stat-sub { font-size: 11px; color: var(--txt3); margin-top: 2px; }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--txt3);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 10px;
+      margin-top: 4px;
+    }
+
+    /* PILIERS */
+    .pilier {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--rl);
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pilier:active { background: var(--bg2); }
+    .pilier-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--r);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+    .pilier-body { flex: 1; min-width: 0; }
+    .pilier-body h3 { font-size: 14px; font-weight: 500; color: var(--txt); }
+    .pilier-body p { font-size: 12px; color: var(--txt2); margin-top: 1px; }
+    .progress-bar { height: 3px; background: var(--border); border-radius: 99px; margin-top: 6px; }
+    .progress-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+    .pilier-pct { font-size: 12px; font-weight: 600; min-width: 32px; text-align: right; }
+
+    /* SUIVI - SEMAINE */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0,1fr));
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .day-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .day-label { font-size: 10px; color: var(--txt3); }
+    .day-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0.5px solid var(--border2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--txt2);
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .day-dot.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .day-dot.today { border: 2px solid var(--accent); color: var(--accent); font-weight: 600; }
+    .day-dot.today.done { color: #fff; }
+
+    /* CHECKLIST */
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 0.5px solid var(--border);
+      border-radius: var(--r);
+      margin-bottom: 6px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: background 0.12s;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .check-item:active { background: var(--bg2); }
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s;
+      font-size: 13px;
+    }
+    .check-box.checked { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .check-label { font-size: 13px; color: var(--txt); flex: 1; transition: color 0.15s; }
+    .check-label.done { text-decoration: line-through; color: var(--txt3); }
+    .check-pilier {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 500;
+    }
+
+    /* DIAGNOSTIC */
+    .diag-item { margin-bottom: 16px; }
+    .diag-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .diag-header span { font-size: 13px; color: var(--txt); }
+    .diag-score { font-size: 13px; font-weight: 600; color: var(--accent); min-width: 40px; text-align: right; }
+    input[type=range] {
+      width: 100%;
+      height: 4px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: var(--border2);
+      border-radius: 99px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+
+    .diag-total {
+      background: var(--bg2);
+      border-radius: var(--r);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .diag-total span { font-size: 14px; font-weight: 500; color: var(--txt); }
+    .diag-total strong { font-size: 24px; font-weight: 600; color: var(--accent); }
+
+    /* BILAN */
+    textarea {
+      width: 100%;
+      border: 0.5px solid var(--border2);
+      border-radius: var(--r);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--txt);
+      background: var(--bg);
+      resize: none;
+      margin-bottom: 10px;
+      line-height: 1.6;
+      outline: none;
+    }
+    textarea:focus { border-color: var(--accent); }
+
+    .prio-input {
+      width: 100%;
+      border: 0.5px solid var(--border2);
+      border-radius: var(--r);
+      padding: 11px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--txt);
+      background: var(--bg);
+      margin-bottom: 8px;
+      outline: none;
+    }
+    .prio-input:focus { border-color: var(--accent); }
+
+    .prio-wrapper { position: relative; margin-bottom: 8px; }
+    .prio-tag {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+    .prio-wrapper input { padding-left: 80px; }
+
+    /* BUTTONS */
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--r);
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.15s;
+      margin-top: 4px;
+    }
+    .btn-primary:active { opacity: 0.85; }
+
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--txt);
+      color: var(--bg);
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 200;
+      opacity: 0;
+      transition: opacity 0.3s;
+      white-space: nowrap;
+      max-width: 90vw;
+    }
+    .toast.show { opacity: 1; }
+
+    /* HISTORIQUE */
+    .bilan-card {
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: var(--rl);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .bilan-date { font-size: 11px; color: var(--txt3); margin-bottom: 8px; }
+    .bilan-section { margin-bottom: 8px; }
+    .bilan-section-title { font-size: 11px; font-weight: 600; color: var(--txt2); margin-bottom: 4px; }
+    .bilan-section p { font-size: 13px; color: var(--txt); line-height: 1.5; }
+    .prio-list { list-style: none; }
+    .prio-list li { font-size: 13px; color: var(--txt); padding: 2px 0; }
+    .prio-list li::before { content: "→ "; color: var(--accent); font-weight: 600; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--txt3);
+      font-size: 13px;
+    }
+    .empty-state i { font-size: 40px; display: block; margin-bottom: 12px; opacity: 0.4; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="screens" id="screens">
+
+    <!-- HOME -->
+    <div class="screen active" id="screen-home">
+      <div class="header">
+        <h1 id="greeting">Bonjour, Habib</h1>
+        <p id="date-line"></p>
+      </div>
+
+      <div class="citation">
+        <p id="citation-text"></p>
+        <span id="citation-author"></span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Jour du programme</div>
+          <div class="stat-value" id="jour-num">J1</div>
+          <div class="stat-sub">sur 90 jours</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Score diagnostic</div>
+          <div class="stat-value" id="score-global">—</div>
+          <div class="stat-sub">sur 100</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Aujourd'hui</div>
+          <div class="stat-value" id="today-done">0/10</div>
+          <div class="stat-sub">actions cochées</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Régularité</div>
+          <div class="stat-value" id="regularite">0%</div>
+          <div class="stat-sub">ce mois</div>
+        </div>
+      </div>
+
+      <p class="section-title">Les 5 piliers</p>
+      <div id="piliers-list"></div>
+    </div>
+
+    <!-- SUIVI -->
+    <div class="screen" id="screen-suivi">
+      <div class="header">
+        <h1>Suivi quotidien</h1>
+        <p>Coche ce que tu as accompli</p>
+      </div>
+      <p class="section-title">Cette semaine</p>
+      <div class="week-grid" id="week-grid"></div>
+      <p class="section-title">Actions du jour</p>
+      <div id="checklist"></div>
+    </div>
+
+    <!-- DIAGNOSTIC -->
+    <div class="screen" id="screen-diag">
+      <div class="header">
+        <h1>Diagnostic</h1>
+        <p>Note chaque dimension sur 10 — à refaire à J30, J60, J90</p>
+      </div>
+      <div id="diag-items"></div>
+      <div class="diag-total">
+        <span>Score total</span>
+        <strong id="diag-total-val">50 / 100</strong>
+      </div>
+      <button class="btn-primary" onclick="saveDiag()">Enregistrer le diagnostic</button>
+    </div>
+
+    <!-- BILAN -->
+    <div class="screen" id="screen-bilan">
+      <div class="header">
+        <h1>Bilan du soir</h1>
+        <p>5 minutes. Pas plus.</p>
+      </div>
+
+      <p class="section-title">Ce que j'ai accompli</p>
+      <textarea id="b-accompli" rows="3" placeholder="3 lignes max..."></textarea>
+
+      <p class="section-title">Ce qui m'a fait perdre du temps</p>
+      <textarea id="b-perdu" rows="2" placeholder="Sois honnête..."></textarea>
+
+      <p class="section-title">Mes 3 priorités pour demain</p>
+      <div class="prio-wrapper">
+        <span class="prio-tag" style="background:#E1F5EE;color:#085041;">Critique</span>
+        <input class="prio-input" type="text" id="p1" placeholder="Première priorité...">
+      </div>
+      <div class="prio-wrapper">
+        <span class="prio-tag" style="background:#E6F1FB;color:#0C447C;">Importante</span>
+        <input class="prio-input" type="text" id="p2" placeholder="Deuxième priorité...">
+      </div>
+      <div class="prio-wrapper">
+        <span class="prio-tag" style="background:#f0efeb;color:#5f5e5a;">Rapide</span>
+        <input class="prio-input" type="text" id="p3" placeholder="Tâche rapide...">
+      </div>
+
+      <button class="btn-primary" onclick="saveBilan()">Enregistrer le bilan</button>
+
+      <div style="margin-top: 24px;">
+        <p class="section-title">Bilans précédents</p>
+        <div id="bilans-history"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="nav">
+    <button class="nav-btn active" id="nav-home" onclick="showScreen('home')">
+      <i class="ti ti-home"></i>Accueil
+    </button>
+    <button class="nav-btn" id="nav-suivi" onclick="showScreen('suivi')">
+      <i class="ti ti-check"></i>Suivi
+    </button>
+    <button class="nav-btn" id="nav-diag" onclick="showScreen('diag')">
+      <i class="ti ti-chart-bar"></i>Diagnostic
+    </button>
+    <button class="nav-btn" id="nav-bilan" onclick="showScreen('bilan')">
+      <i class="ti ti-edit"></i>Bilan
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+const CITATIONS = [
+  {text:"La discipline qui dure vaut mieux que la motivation qui brûle.", author:"Programme Liven"},
+  {text:"Commence petit. Continue. C'est tout.", author:""},
+  {text:"Le système bat la volonté. Toujours.", author:""},
+  {text:"Constance > intensité. Chaque jour.", author:""},
+  {text:"Une action imparfaite vaut mieux qu'un plan parfait non exécuté.", author:""},
+  {text:"Tu n'as pas besoin d'être motivé. Tu as besoin d'être présent.", author:"Programme Liven"},
+  {text:"La régularité bat la performance ponctuelle.", author:""},
+  {text:"Chaque soir préparé est un matin réussi.", author:""},
+  {text:"Le progrès invisible d'aujourd'hui est la victoire visible de demain.", author:""},
+  {text:"Fais juste la première micro-action. Le reste suit.", author:""},
+  {text:"Être occupé n'est pas avancer. Choisir ses 3 priorités, c'est avancer.", author:""},
+  {text:"Mieux vaut 5 minutes que zéro. La règle du non-zéro.", author:"Programme Liven"},
+  {text:"Ce que tu prépares ce soir, ton futur toi te remerciera demain matin.", author:""},
+  {text:"Un blocage nommé est un blocage à moitié résolu.", author:""},
+  {text:"Ta volonté est limitée. Ton système, lui, ne dort pas.", author:""},
+  {text:"Réserve ton énergie mentale pour ce qui compte. Délègue le reste au système.", author:""},
+  {text:"Chaque jour où tu fais quelque chose, tu deviens quelqu'un qui fait.", author:""},
+  {text:"La première micro-action brise l'inertie. C'est tout ce qu'on te demande.", author:""},
+  {text:"Pas de perfection. Juste de la présence.", author:"Programme Liven"},
+  {text:"Avancer lentement est infiniment mieux que rester immobile.", author:""},
+];
+
+const PILIERS = [
+  {id:1, name:"Énergie & Santé", desc:"Sommeil, mouvement, hydratation", color:"#1D9E75", bg:"var(--accent-light)", icon:"ti-heart"},
+  {id:2, name:"Productivité", desc:"Priorités, focus, bilan du soir", color:"#185FA5", bg:"var(--blue-light)", icon:"ti-bolt"},
+  {id:3, name:"Finances", desc:"Dépenses, revenus annexes", color:"#BA7517", bg:"var(--amber-light)", icon:"ti-coin"},
+  {id:4, name:"Développement", desc:"Formation, compétences", color:"#534AB7", bg:"var(--purple-light)", icon:"ti-book"},
+  {id:5, name:"Relations", desc:"Équilibre émotionnel, liens", color:"#993556", bg:"var(--pink-light)", icon:"ti-users"},
+];
+
+const CHECKS = [
+  {id:"eau", label:"500 ml d'eau au réveil", pilier:1},
+  {id:"mouvement", label:"10-20 min de mouvement", pilier:1},
+  {id:"sommeil", label:"Couché avant minuit hier", pilier:1},
+  {id:"pause", label:"Pause mentale 15 min (sans téléphone)", pilier:1},
+  {id:"priorites", label:"3 priorités définies la veille", pilier:2},
+  {id:"focus", label:"Session focus réalisée", pilier:2},
+  {id:"bilan_soir", label:"Bilan du soir planifié", pilier:2},
+  {id:"depenses", label:"Dépenses notées", pilier:3},
+  {id:"formation", label:"1h de formation / apprentissage", pilier:4},
+  {id:"relations", label:"Moment relation / détente", pilier:5},
+];
+
+const DIAG_DIMS = [
+  "Qualité du sommeil",
+  "Énergie physique quotidienne",
+  "Clarté mentale",
+  "Gestion du stress",
+  "Discipline / régularité",
+  "Contrôle financier",
+  "Progression revenus annexes",
+  "Temps pour soi",
+  "Relations personnelles",
+  "Sentiment d'avancement",
+];
+
+const DAYS_FR = ['D','L','M','M','J','V','S'];
+
+// STATE
+let state = {};
+function loadState() {
+  try { state = JSON.parse(localStorage.getItem('habib_90j') || '{}'); } catch(e) { state = {}; }
+  if (!state.startDate) state.startDate = getTodayKey();
+  if (!state.checks) state.checks = {};
+  if (!state.diag) state.diag = {};
+  if (!state.bilans) state.bilans = [];
+}
+function saveState() { localStorage.setItem('habib_90j', JSON.stringify(state)); }
+function getTodayKey() { return new Date().toISOString().split('T')[0]; }
+function getDayNum() {
+  const start = new Date(state.startDate);
+  const now = new Date();
+  now.setHours(0,0,0,0); start.setHours(0,0,0,0);
+  return Math.max(1, Math.floor((now - start) / 86400000) + 1);
+}
+
+// NAVIGATION
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  document.getElementById('nav-' + name).classList.add('active');
+  document.getElementById('screens').scrollTop = 0;
+  if (name === 'home') renderHome();
+  if (name === 'suivi') renderSuivi();
+  if (name === 'diag') renderDiag();
+  if (name === 'bilan') renderBilan();
+}
+
+// TOAST
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// HOME
+function renderHome() {
+  const now = new Date();
+  const h = now.getHours();
+  const g = h < 5 ? 'Bonne nuit' : h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir';
+  document.getElementById('greeting').textContent = g + ', Habib';
+  document.getElementById('date-line').textContent = now.toLocaleDateString('fr-FR', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('jour-num').textContent = 'J' + getDayNum();
+
+  const ci = (getDayNum() - 1) % CITATIONS.length;
+  document.getElementById('citation-text').textContent = '\u201c' + CITATIONS[ci].text + '\u201d';
+  document.getElementById('citation-author').textContent = CITATIONS[ci].author ? '\u2014 ' + CITATIONS[ci].author : '';
+
+  const diagVals = Object.values(state.diag);
+  document.getElementById('score-global').textContent = diagVals.length === 10 ? diagVals.reduce((a,b)=>a+b,0) : '—';
+
+  const tk = getTodayKey();
+  const tc = state.checks[tk] || {};
+  const done = Object.values(tc).filter(Boolean).length;
+  document.getElementById('today-done').textContent = done + '/' + CHECKS.length;
+
+  const dayNum = getDayNum();
+  let totalA = 0, maxA = 0;
+  for (let i = 0; i < Math.min(dayNum, 30); i++) {
+    const d = new Date(state.startDate);
+    d.setDate(d.getDate() + i);
+    const k = d.toISOString().split('T')[0];
+    const c = state.checks[k] || {};
+    totalA += Object.values(c).filter(Boolean).length;
+    maxA += CHECKS.length;
+  }
+  document.getElementById('regularite').textContent = maxA > 0 ? Math.round(totalA / maxA * 100) + '%' : '0%';
+
+  const pl = document.getElementById('piliers-list');
+  pl.innerHTML = '';
+  PILIERS.forEach(p => {
+    const pChecks = CHECKS.filter(c => c.pilier === p.id);
+    const pDone = pChecks.filter(c => tc[c.id]).length;
+    const pct = Math.round(pDone / pChecks.length * 100);
+    const div = document.createElement('div');
+    div.className = 'pilier';
+    div.onclick = () => showScreen('suivi');
+    div.innerHTML = `
+      <div class="pilier-icon" style="background:${p.bg}">
+        <i class="ti ${p.icon}" style="color:${p.color}"></i>
+      </div>
+      <div class="pilier-body">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${p.color}"></div></div>
+      </div>
+      <div class="pilier-pct" style="color:${p.color}">${pct}%</div>
+    `;
+    pl.appendChild(div);
+  });
+}
+
+// SUIVI
+function renderSuivi() {
+  const grid = document.getElementById('week-grid');
+  const today = new Date();
+  const tk = getTodayKey();
+  grid.innerHTML = '';
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    const k = d.toISOString().split('T')[0];
+    const c = state.checks[k] || {};
+    const doneCnt = Object.values(c).filter(Boolean).length;
+    const isToday = k === tk;
+    const isDone = doneCnt >= CHECKS.length * 0.7;
+    const col = document.createElement('div');
+    col.className = 'day-col';
+    col.innerHTML = `
+      <span class="day-label">${DAYS_FR[d.getDay()]}</span>
+      <div class="day-dot ${isDone ? 'done' : ''} ${isToday ? 'today' : ''}">${d.getDate()}</div>
+    `;
+    grid.appendChild(col);
+  }
+
+  const cl = document.getElementById('checklist');
+  const tc = state.checks[tk] || {};
+  cl.innerHTML = '';
+  CHECKS.forEach(c => {
+    const checked = !!tc[c.id];
+    const p = PILIERS.find(x => x.id === c.pilier);
+    const item = document.createElement('div');
+    item.className = 'check-item';
+    item.onclick = () => toggleCheck(c.id);
+    item.innerHTML = `
+      <div class="check-box ${checked ? 'checked' : ''}" id="cb-${c.id}">
+        ${checked ? '<i class="ti ti-check"></i>' : ''}
+      </div>
+      <span class="check-label ${checked ? 'done' : ''}" id="cl-${c.id}">${c.label}</span>
+      <span class="check-pilier" style="background:${p.bg};color:${p.color}">${p.name.split(' ')[0]}</span>
+    `;
+    cl.appendChild(item);
+  });
+}
+
+function toggleCheck(id) {
+  const k = getTodayKey();
+  if (!state.checks[k]) state.checks[k] = {};
+  state.checks[k][id] = !state.checks[k][id];
+  saveState();
+  const checked = state.checks[k][id];
+  const box = document.getElementById('cb-' + id);
+  const label = document.getElementById('cl-' + id);
+  if (box) {
+    box.className = 'check-box' + (checked ? ' checked' : '');
+    box.innerHTML = checked ? '<i class="ti ti-check"></i>' : '';
+  }
+  if (label) label.className = 'check-label' + (checked ? ' done' : '');
+  const done = Object.values(state.checks[k]).filter(Boolean).length;
+  if (done === CHECKS.length) showToast('Journée complète ! Bien joué.');
+}
+
+// DIAGNOSTIC
+function renderDiag() {
+  const container = document.getElementById('diag-items');
+  container.innerHTML = '';
+  let total = 0;
+  DIAG_DIMS.forEach((dim, i) => {
+    const val = state.diag[i] !== undefined ? state.diag[i] : 5;
+    total += val;
+    const div = document.createElement('div');
+    div.className = 'diag-item';
+    div.innerHTML = `
+      <div class="diag-header">
+        <span>${dim}</span>
+        <span class="diag-score" id="dv-${i}">${val}/10</span>
+      </div>
+      <input type="range" min="1" max="10" step="1" value="${val}" oninput="updateDiagSlider(${i}, this.value)">
+    `;
+    container.appendChild(div);
+  });
+  document.getElementById('diag-total-val').textContent = total + ' / 100';
+}
+
+function updateDiagSlider(i, val) {
+  state.diag[i] = parseInt(val);
+  document.getElementById('dv-' + i).textContent = val + '/10';
+  const total = DIAG_DIMS.reduce((acc, _, idx) => acc + (state.diag[idx] || 5), 0);
+  document.getElementById('diag-total-val').textContent = total + ' / 100';
+}
+
+function saveDiag() {
+  const total = DIAG_DIMS.reduce((acc, _, i) => acc + (state.diag[i] || 5), 0);
+  state.lastDiagDate = getTodayKey();
+  saveState();
+  showToast('Diagnostic enregistré : ' + total + '/100');
+  setTimeout(() => showScreen('home'), 800);
+}
+
+// BILAN
+function renderBilan() {
+  const history = document.getElementById('bilans-history');
+  if (!state.bilans || state.bilans.length === 0) {
+    history.innerHTML = '<div class="empty-state"><i class="ti ti-notes"></i>Aucun bilan enregistré pour l\'instant.</div>';
+    return;
+  }
+  history.innerHTML = '';
+  const recents = [...state.bilans].reverse().slice(0, 5);
+  recents.forEach(b => {
+    const card = document.createElement('div');
+    card.className = 'bilan-card';
+    const d = new Date(b.date);
+    const prios = b.priorites.filter(p => p && p.trim());
+    card.innerHTML = `
+      <div class="bilan-date">${d.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long'})}</div>
+      ${b.accompli ? `<div class="bilan-section"><div class="bilan-section-title">Accompli</div><p>${b.accompli}</p></div>` : ''}
+      ${prios.length > 0 ? `<div class="bilan-section"><div class="bilan-section-title">Priorités du lendemain</div><ul class="prio-list">${prios.map(p=>`<li>${p}</li>`).join('')}</ul></div>` : ''}
+    `;
+    history.appendChild(card);
+  });
+}
+
+function saveBilan() {
+  const bilan = {
+    date: getTodayKey(),
+    accompli: document.getElementById('b-accompli').value.trim(),
+    perdu: document.getElementById('b-perdu').value.trim(),
+    priorites: [
+      document.getElementById('p1').value.trim(),
+      document.getElementById('p2').value.trim(),
+      document.getElementById('p3').value.trim(),
+    ]
+  };
+  if (!bilan.accompli && !bilan.priorites.some(p => p)) {
+    showToast('Remplis au moins un champ');
+    return;
+  }
+  state.bilans.push(bilan);
+  saveState();
+  document.getElementById('b-accompli').value = '';
+  document.getElementById('b-perdu').value = '';
+  document.getElementById('p1').value = '';
+  document.getElementById('p2').value = '';
+  document.getElementById('p3').value = '';
+  showToast('Bilan enregistré. Bonne nuit.');
+  renderBilan();
+}
+
+// SERVICE WORKER + NOTIFICATIONS
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+function requestNotifPermission() {
+  if ('Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission();
+  }
+}
+
+// INIT
+loadState();
+renderHome();
+renderSuivi();
+renderDiag();
+setTimeout(requestNotifPermission, 3000);
+</script>
+</body>
+</html>
